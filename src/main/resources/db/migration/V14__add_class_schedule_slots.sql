@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS class_schedule_slots (
+    id UUID PRIMARY KEY,
+    school_class_id UUID NOT NULL REFERENCES classes(id) ON DELETE CASCADE,
+    teacher_id UUID REFERENCES teachers(id) ON DELETE SET NULL,
+    subject VARCHAR(255) NOT NULL,
+    schedule_time VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
